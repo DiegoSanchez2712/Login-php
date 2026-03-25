@@ -1,6 +1,5 @@
 <?php
     session_start();
-    require_once 'db.php';
 
 // Funciones de validación
 
@@ -96,13 +95,8 @@
                 "errores" =>  verify_confirm_password($contraseña, $confirm_contraseña)
             ]
         ];
-    
-    $convertir_contraseña = password_hash($contraseña, PASSWORD_DEFAULT);
 
-    $stmt = $conn->prepare("INSERT INTO usuarios (nombre, email, contraseña) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $nombre, $email, $convertir_contraseña);
-
-        if (verify_resultado($resultado) === false && $stmt->execute()) {
+        if (verify_resultado($resultado) === false) {
             $_SESSION['success'] = "Registro exitoso";
         }
         else {
