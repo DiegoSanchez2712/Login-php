@@ -1,12 +1,7 @@
 <?php
-session_start();
-
-$resultado = $_SESSION['resultado'] ?? null;
-$success = $_SESSION['success'] ?? null;
-unset($_SESSION['resultado']);
-unset($_SESSION['success']);
+    $resultado = json_decode(urldecode($_GET['resultado']), true) ?? [];
+    $success = $_GET['success'] ?? null;
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,15 +19,11 @@ unset($_SESSION['success']);
 
 
     <h2>Crear Cuenta</h2>
-    <form action="actions.php" method="POST">
-        <input type="text" name="nombre" placeholder="Nombre completo"  >
-        <?php if (!empty($resultado['nombre']['errores'] ?? [])) { 
-            foreach ($resultado['nombre']['errores'] as $error){ 
-                echo "<p class='error'>$error</p>";
-            }
-        } ?>
+    <form action="actions.php" method="GET">
+        <input type="text" name="nombre" placeholder="Nombre completo" value="<?= htmlspecialchars($resultado['nombre']['valor'] ?? '') ?>">
+
         
-        <input type="email" name="email" placeholder="Correo electrónico" >
+        <input type="email" name="email" placeholder="Correo electrónico" value="<?= htmlspecialchars($resultado['email']['valor'] ?? '') ?>">
         <?php if (!empty($resultado['email']['errores'] ?? [])) { 
             foreach ($resultado['email']['errores'] as $error){ 
                 echo "<p class='error'>$error</p>";
@@ -54,8 +45,6 @@ unset($_SESSION['success']);
     </form>
 
 </div>
-
-
 
 </body>
 </html>

@@ -1,5 +1,4 @@
 <?php
-    session_start();
 
 // Funciones de validación
 
@@ -70,11 +69,11 @@
     }
 
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $nombre = $_POST['nombre'];
-        $email = $_POST['email'];
-        $contraseña = $_POST['contraseña'];
-        $confirm_contraseña = $_POST['confirm_contraseña'];
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        $nombre = $_GET['nombre'] ?? '';
+        $email = $_GET['email'] ?? '';
+        $contraseña = $_GET['contraseña'] ?? '';
+        $confirm_contraseña = $_GET['confirm_contraseña'] ?? '';
 
 
         $resultado = [
@@ -97,12 +96,11 @@
         ];
 
         if (verify_resultado($resultado) === false) {
-            $_SESSION['success'] = "Registro exitoso";
+            header("Location: index.php?success=Todo correcto");
         }
         else {
-            $_SESSION['resultado'] = $resultado;
+            header("Location: index.php?resultado=" . urlencode(json_encode($resultado)));
         }
-        header("Location: index.php");
         exit();
     }
 
